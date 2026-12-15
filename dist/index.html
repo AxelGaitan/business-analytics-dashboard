@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Branchline | Sales & profitability</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ee;color:#182e29;font:15px Arial,sans-serif;font-variant-numeric:tabular-nums}main,nav{max-width:1270px;margin:auto;padding:0 4%}header{background:#113831;color:white}nav,.row,.tools,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav,.row{justify-content:space-between}nav{min-height:70px}nav strong{font-size:24px;letter-spacing:-1px}nav svg{vertical-align:middle;margin-right:9px}nav span{color:#c8dcd4;font-size:13px}h1{font-size:clamp(30px,4vw,48px);letter-spacing:-.05em;margin:0 0 8px}h2{font-size:19px;letter-spacing:-.5px;margin:0}p{margin:7px 0;color:#52665f;line-height:1.45}.intro{margin:36px 0 22px}button,select{font:inherit;color:inherit;background:white;padding:10px 14px;border:1px solid #d0d9d2;border-radius:8px;cursor:pointer}button:hover,select:hover{border-color:#0b7964}button.primary{background:#135b4b;color:white}label{font-size:13px;display:grid;gap:6px;color:#435a51}select{font-size:15px;color:#162e28;min-width:150px}.filters{gap:14px;align-items:flex-end;display:flex;flex-wrap:wrap;margin-bottom:24px}.filters button{border:none;background:transparent;text-decoration:underline}.filters span{margin-left:auto;padding-bottom:10px;color:#56665c;font-size:13px}.cards,.charts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.cards article,section{background:white;border:1px solid #dbe0d9;border-radius:15px;padding:22px;min-width:0}.cards article:first-child{background:#113831;color:white}.cards article:first-child small{color:#e5f1e9}.cards article:first-child .up{color:#bcf095}.cards article:first-child .down{color:#ffc18d}.cards strong{display:block;font-size:clamp(24px,2.7vw,36px);letter-spacing:-.05em;margin:14px 0 9px}small{color:#596964;font-size:13px}.up{color:#11674e}.down{color:#a33e24}.charts{grid-template-columns:1.8fr 1fr;margin:16px 0}.legend{font-size:12px;color:#52665f;margin:18px 0}.dot{border-radius:3px;display:inline-block;width:11px;height:11px;margin-right:5px}.trend{display:block;width:100%;overflow:visible}.trend text{font:13px Arial;fill:#52665f}.trend g:focus rect,.trend g:hover rect{stroke:#152f2b;stroke-width:2}.chartlabel{font-size:13px;min-height:22px;color:#436158}.bars{display:grid;gap:21px;margin-top:25px}.track{height:10px;background:#edf0e8;border-radius:5px;margin-top:9px}.track div{border-radius:5px;background:#137963;height:100%}.bars .row{font-size:14px}.note{padding:14px;background:#eff4df;border-radius:8px;font-size:14px;margin-top:24px;line-height:1.5}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px;margin-top:13px}td,th{padding:14px 12px;text-align:right;border-bottom:1px solid #e5e8e2}th{font-size:12px;color:#52665f}td:first-child,th:first-child{text-align:left;padding-left:0}tfoot{font-weight:bold}footer{margin:25px 0 40px;color:#54655e;font-size:13px;line-height:1.6}summary{cursor:pointer}#scope{font-size:14px}#metric{font-size:13px;min-width:auto;padding:7px}
+@media(max-width:900px){.charts{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.filters span{margin-left:0}.intro{margin-top:25px}}
+@media(max-width:560px){nav{padding-block:15px}.cards{gap:8px}.cards article,section{padding:14px}.cards small{font-size:11px}.cards strong{font-size:23px}.filters label{min-width:42%;flex:1}select{min-width:0;width:100%}.filters span{width:100%}.trend text{font-size:17px}.tools button{font-size:14px}.charts{gap:10px}.legend{gap:8px}}
+@page{size:A4 landscape;margin:8mm}@media print{body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact;zoom:.8}main,nav{max-width:none;padding:0 12px}nav{min-height:45px}.tools,.filters,details,#metric{display:none}.intro{margin:16px 0}.cards{grid-template-columns:repeat(4,1fr)}.charts{grid-template-columns:1.8fr 1fr}.cards article,section{padding:13px}.cards strong{font-size:26px;margin:6px 0}.trend{max-height:200px}.bars{gap:12px}.note{margin-top:14px}.scroll{overflow:visible}td,th{padding:8px}footer{margin:10px 0}h1{font-size:32px}}
+</style></head>
+<body><header><nav><strong><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="#c3ef87" d="M1 30V16h7v14zm11 0V9h7v21zm11 0V2h7v28z"/></svg>Branchline</strong><span>Retail analytics &nbsp; / &nbsp; Synthetic data &nbsp; · &nbsp; USD</span></nav></header>
+<main><div class="row intro"><div><h1>Sales & profitability</h1><p id="scope"></p></div><div class="tools"><button id="csv">Download CSV</button><button id="print" class="primary">Print / Save PDF</button></div></div>
+<div class="filters"><label>Period<select id="period"><option value="12">Full year 2025</option><option value="6">Jul – Dec 2025</option><option value="3">Oct – Dec 2025</option></select></label><label>Region<select id="region"><option value="">All regions</option></select></label><label>Channel<select id="channel"><option value="">All channels</option></select></label><button id="reset">Reset</button><span>Changes vs. the same months in 2024</span></div>
+<div id="cards" class="cards" aria-live="polite"></div>
+<div class="charts"><section><div class="row"><h2 id="trendTitle">Monthly revenue</h2><select aria-label="Monthly chart metric" id="metric"><option value="sales">Revenue</option><option value="profit">Gross profit</option></select></div>
+<div class="legend"><span><i class="dot" style="background:#137963"></i>2025</span><span><i class="dot" style="background:#c6d7cd"></i>2024</span></div><div id="plot"></div><div class="chartlabel" id="hint" aria-live="polite"></div></section>
+<section><h2>Revenue by category</h2><p>Share of selected sales</p><div class="bars" id="bars"></div><div class="note" id="insight"></div></section></div>
+<section><div class="row"><h2>Category performance</h2><small>2025 vs. 2024</small></div><div class="scroll"><table><thead><tr><th>Category</th><th>Orders</th><th>Revenue</th><th>YoY sales</th><th>Cost of goods</th><th>Gross profit</th><th>Margin</th></tr></thead><tbody id="rows"></tbody><tfoot id="total"></tfoot></table></div></section>
+<footer><b>Axel Gaitan</b> &nbsp; / &nbsp; Business analytics portfolio · Fictional retail figures for demonstration only.
+<details><summary>Calculation notes</summary>Revenue and cost of goods sold are in USD. Gross profit equals revenue less cost of goods sold, before overhead and taxes. Margin is total gross profit divided by total revenue. Margin change is measured in percentage points (pp). Orders belong to one category each. CSV includes both years at monthly grain. The chart selector affects only the monthly chart.</details></footer></main>
+<script id="model">
+const months='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const regions=['North','South','East','West'],channels=['Online','In-store'],categories=['Furniture','Lighting','Textiles','Accessories'];
+function fixtures(){
+ const data=[];
+ for(const year of [2024,2025])for(let month=0;month<12;month++)
+ regions.forEach((region,r)=>channels.forEach((channel,c)=>categories.forEach((category,k)=>{
+  const growth=year===2025?[1.06,1.24,1.14,1.09][k]+[.04,-.08,.03,.01][r]+(c?-.04:.04):1;
+  const wave=[.75,.81,.93,.9,1.02,.97,.88,.95,1.1,1.19,1.54,1.38][month];
+  const orders=Math.round((23+5*r+12*k+6*c+4*Math.sin(month+r+k))*wave*growth);
+  const sales=orders*([186,89,58,31][k]+r*2-c*3+month%4);
+  const cost=Math.round(sales*([.71,.55,.62,.48][k]+c*.03+(month===10?.04:0)+(year===2025&&k===0?.035:0)));
+  data.push({year,month,region,channel,category,orders,sales,cost});
+ })));
+ return data;
+}
+function sum(rows){
+ let sales=0,cost=0,orders=0;
+ for(const row of rows){sales+=row.sales;cost+=row.cost;orders+=row.orders}
+ return {sales,cost,orders,profit:sales-cost,margin:sales?(sales-cost)/sales:0};
+}
+function selectRows(data,n,region,channel){
+ return data.filter(d=>d.month>=12-n&&(!region||d.region===region)&&(!channel||d.channel===channel));
+}
+function compare(rows){
+ return [2025,2024].map(year=>sum(rows.filter(d=>d.year===year)));
+}
+function exportRows(rows){
+ const header='Year,Month,Region,Channel,Category,Orders,Revenue USD,COGS USD,Gross profit USD';
+ return [header,...rows.map(d=>[d.year,d.month+1,d.region,d.channel,d.category,d.orders,d.sales,d.cost,d.sales-d.cost].join(','))].join('\r\n');
+}
+</script>
+<script>
+const $=id=>document.getElementById(id), data=fixtures();
+regions.forEach(v=>$('region').add(new Option(v,v)));
+channels.forEach(v=>$('channel').add(new Option(v,v)));
+const number=n=>n.toLocaleString('en-US'),money=n=>'$'+number(n),pct=n=>(100*n).toFixed(1)+'%';
+function change(a,b,pp=false){
+ const d=pp?a-b:b?(a-b)/b:null;
+ if(d===null)return '—';
+ return '<b class="'+(d<0?'down':'up')+'">'+(d>0?'+':'')+(100*d).toFixed(1)+(pp?' pp':'%')+'</b>';
+}
+let selected=[];
+function draw(){
+ const n=+$('period').value,region=$('region').value,channel=$('channel').value,metric=$('metric').value;
+ selected=selectRows(data,n,region,channel);
+ const [a,b]=compare(selected);
+ $('scope').textContent=[$('period'),$('region'),$('channel')].map(s=>s.selectedOptions[0].text).join('  /  ');
+ $('cards').innerHTML=[['Revenue','sales',money],['Gross profit','profit',money],['Gross margin','margin',pct],['Orders','orders',number]].map(([title,key,fmt])=>'<article>'+title+'<strong>'+fmt(a[key])+'</strong><small>'+change(a[key],b[key],key==='margin')+' vs. 2024</small></article>').join('');
+ const groups=categories.map(k=>[k,...compare(selected.filter(d=>d.category===k))]).sort((x,y)=>y[1].sales-x[1].sales);
+ $('bars').innerHTML=groups.map(([name,d])=>'<div><div class="row"><span>'+name+'</span><b>'+pct(d.sales/a.sales)+'</b></div><div class="track"><div style="width:'+100*d.sales/a.sales+'%"></div></div></div>').join('');
+ const top=groups.reduce((x,y)=>x[1].profit>=y[1].profit?x:y);
+ $('insight').textContent=top[0]+' generated the most gross profit at '+money(top[1].profit)+', or '+pct(top[1].profit/a.profit)+' of the total.';
+ const row=([name,d,old])=>'<tr>'+[name,number(d.orders),money(d.sales),change(d.sales,old.sales),money(d.cost),money(d.profit),pct(d.margin)].map(t=>'<td>'+t+'</td>').join('')+'</tr>';
+ $('rows').innerHTML=groups.map(row).join('');$('total').innerHTML=row(['Total',a,b]);
+ const series=months.slice(-n).map((m,i)=>[m,...compare(selected.filter(d=>d.month===12-n+i)).map(v=>v[metric])]);
+ const max=4*Math.ceil(Math.max(...series.flatMap(d=>d.slice(1)))/4000)*1000;
+ const slot=600/n,w=Math.min(42,slot*.33);
+ $('trendTitle').textContent=metric==='sales'?'Monthly revenue':'Monthly gross profit';
+ let svg='<svg class="trend" viewBox="0 0 676 285" role="group" aria-label="'+$('trendTitle').textContent+' in USD">';
+ for(let i=0;i<=4;i++){let y=245-i*56;svg+='<path stroke="#e2e8e3" d="M62 '+y+'h600"/><text x="52" y="'+(y+4)+'" text-anchor="end">$'+max*i/4000+'k</text>'}
+ const hint=([m,x,y])=>m+'  ·  2025 '+money(x)+'   /   2024 '+money(y);
+ series.forEach((d,i)=>{
+  const x=62+slot*(i+.5);
+  svg+='<g tabindex="0" role="img" aria-label="'+hint(d)+'"><title>'+hint(d)+'</title>';
+  for(let j=1;j<=2;j++){let h=224*d[j]/max;svg+='<rect rx="3" x="'+(x+(j===1?1:-w-1))+'" y="'+(245-h)+'" width="'+w+'" height="'+h+'" fill="'+(j===1?'#137963':'#c6d7cd')+'"/>'}
+  svg+='<text text-anchor="middle" x="'+x+'" y="269">'+d[0]+'</text></g>';
+ });
+ $('plot').innerHTML=svg+'</svg>';
+ $('hint').textContent=hint(series.at(-1));
+ $('plot').querySelectorAll('g').forEach((g,i)=>{g.onfocus=g.onmouseenter=g.onclick=()=>$('hint').textContent=hint(series[i])});
+}
+document.querySelectorAll('select').forEach(s=>s.onchange=draw);
+$('reset').onclick=()=>{document.querySelectorAll('select').forEach(s=>s.selectedIndex=0);draw()};
+$('csv').onclick=()=>{
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([exportRows(selected)],{type:'text/csv;charset=utf-8'}));
+ link.download=['branchline',$('period').value+'m',$('region').value||'all-regions',$('channel').value||'all-channels'].join('-')+'.csv';
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);
+};
+$('print').onclick=()=>window.print();draw();
+</script></body></html>
