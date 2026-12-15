@@ -1,0 +1,33 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><style>
+*{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:0 5% 50px;background:#f5f5f0;color:#192b28;font:16px/1.55 system-ui}nav,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav,footer{padding:24px 0;border-bottom:1px solid #bbc2b9}footer{margin-top:50px}strong{font-size:24px;letter-spacing:-1px}small,label{font:bold 12px monospace;letter-spacing:1px;text-transform:uppercase}button,a{color:inherit;cursor:pointer}button,.cta,input,select,textarea{border:1px solid #bbc2b9;padding:12px;border-radius:9px;background:white;font:inherit;max-width:100%}.cta,button:hover{background:#193c34;color:white;text-decoration:none}h1,h2{letter-spacing:-.05em;line-height:1.05;margin:22px 0}h1{font-size:clamp(44px,6vw,76px)}h2{font-size:clamp(30px,4vw,44px)}p{max-width:56ch;color:#53605b}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:center;margin:48px 0}.card{padding:clamp(18px,3vw,36px);border-radius:20px;background:white;border:1px solid #deded6}.tag{border-radius:40px;padding:6px 12px;background:#e4efac;font-size:14px}textarea{width:100%;min-height:126px;margin:10px 0}button:disabled{opacity:.5}details{border-bottom:1px solid #bbc2b9;padding:18px 0}summary{cursor:pointer;font-weight:600}@media(max-width:760px){.grid{grid-template-columns:100%}nav{font-size:14px}}</style><title>Triage Desk | Local AI workflow</title><style>body{background:#ecedf5;color:#222448}.cta{background:#39359c}.grid{align-items:stretch}li{overflow-wrap:anywhere}</style>
+<nav><strong>◈ Triage Desk</strong><small>Support operations / 01</small><span class=tag>Local model · Offline</span></nav>
+<h1>Route the inbox.</h1><p>Classify an English support request, review the suggested reply and export your decisions. Nothing is sent.</p>
+<main class=grid><section class=card><small>01 / Incoming ticket</small><h2>Request</h2>
+<label for=sample>Sample tickets</label> <select id=sample><option>Duplicate payment</option><option>Delivery</option><option>Sign-in</option><option>Mixed request</option></select>
+<textarea id=msg maxlength=2500 aria-label="Customer message"></textarea><button class=cta id=run>Classify request →</button><p id=result aria-live=polite>Awaiting review</p></section>
+<section class=card><small>02 / Human review</small><h2>Review draft</h2><label for=route>Queue</label> <select disabled id=route><option>Manual</option><option>Billing</option><option>Shipping</option><option>Access</option></select>
+<textarea id=reply disabled aria-label="Draft response"></textarea><button id=save disabled class=cta>Approve locally</button></section></main>
+<div class=line><strong id=count>0 reviewed</strong><button id=download disabled>Export JSON ↓</button><button id=clear>Clear log</button></div><ol id=log></ol>
+<details><summary>How the model works</summary>Multinomial Naive Bayes learns from three small synthetic word sets with equal priors and Laplace smoothing. Unknown or competing categories go to manual review. Replies use editable templates. Decisions are held in memory until cleared or reloaded. Use fictional data only.</details><footer>Independent portfolio demo · Axel Gaitan</footer>
+<script>
+const el=id=>document.getElementById(id), examples=['I was charged twice for one invoice.','Where is my parcel? The tracking link shows a delay.','I cannot login after a password reset.','Refund my payment and update my delivery.']
+const train={Billing:'invoice payment charged charge refund card billing twice duplicate receipt price subscription',Shipping:'parcel shipping shipment tracking delivery package courier address arrived delay delayed shipped',Access:'login password reset account locked access authentication verification code sign signin unlock'}
+const templates={Billing:'Could you share the invoice reference and transaction date? Please omit card details.',Shipping:'Could you share your order number so we can check the latest delivery scan?',Access:'What error appears when you try to sign in? Please do not send passwords or verification codes.',Manual:'Could you clarify which issue you would like us to address first?'}
+const vocabulary=new Set(Object.values(train).join(' ').split(' '))
+function classify(text){
+const words=(text.toLowerCase().match(/[a-z]+/g)||[]).filter(w=>vocabulary.has(w))
+let scores=Object.entries(train).map(([name,corpus])=>{let tokens=corpus.split(' '),hits=words.filter(w=>tokens.includes(w));return {name,hits,score:words.reduce((s,w)=>s+Math.log((1+tokens.filter(t=>t===w).length)/(tokens.length+vocabulary.size)),0)}}).sort((a,b)=>b.score-a.score)
+return {queue:scores.filter(x=>x.hits.length).length===1?scores[0].name:'Manual',words:[...new Set(words)]}}
+let records=[]
+function invalidate(){el('save').disabled=el('route').disabled=el('reply').disabled=true;el('reply').value='';el('route').value='Manual';el('result').textContent='Awaiting classification'}
+el('msg').oninput=invalidate
+el('sample').onchange=()=>{el('msg').value=examples[el('sample').selectedIndex];invalidate()}
+el('sample').onchange()
+el('route').onchange=()=>{el('reply').value=templates[el('route').value]}
+el('run').onclick=()=>{invalidate();if(!el('msg').value.trim()){el('result').textContent='Enter a request.';return}
+let {queue,words}=classify(el('msg').value);el('result').textContent=queue+' · '+(words.join(', ')||'No familiar terms');el('save').disabled=el('route').disabled=el('reply').disabled=false;el('route').value=queue;el('route').onchange()}
+function render(){el('log').replaceChildren();records.forEach(r=>{let li=document.createElement('li');li.textContent=r.suggestion+' → '+r.queue+' · '+r.message;el('log').append(li)});el('count').textContent=records.length+' reviewed';el('download').disabled=!records.length}
+el('save').onclick=()=>{if(!el('reply').value.trim()){el('result').textContent='Add a response first.';return}let message=el('msg').value;records.push({message,suggestion:classify(message).queue,queue:el('route').value,reply:el('reply').value,reviewed:new Date().toISOString()});render();el('msg').value='';invalidate()}
+el('clear').onclick=()=>{records=[];render()}
+el('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(records,null,2)],{type:'application/json'}));a.download='reviewed.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+</script></html>
