@@ -37,3 +37,9 @@ The regression covers all filter/metric combinations, CSV contents, chart focus,
 [Source code](dist/triage/) · [Case study](docs/triage-desk-case-study.md)
 
 Triage Desk is an independent, browser-only support ticket routing and human review demonstration, using a small synthetic English classifier and editable templates. Its intended URL is `https://axelgaitan.github.io/business-analytics-dashboard/triage/` (publication pending). It shares the existing Pages workflow, which runs both browser regressions before deployment. No real customer data or email sending is involved.
+
+## Related portfolio application: Relay
+
+[Source code](dist/relay/) · [Case study](docs/relay-case-study.md)
+
+Relay is a standalone creative review workspace with version-specific approvals, revision notes, a JSON audit trail and illustrative seat pricing. Its intended public URL is `https://axelgaitan.github.io/business-analytics-dashboard/relay/` (publication pending). All three applications are validated before the shared Pages deployment. No real collaboration service, accounts or billing are involved.
