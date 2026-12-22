@@ -1,7 +1,7 @@
 name: Branchline validation and publication
 on:
   push:
-    branches: [main, feature/branchline-public-demo]
+    branches: [main, feature/branchline-public-demo, feature/triage-desk-public-demo]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -28,6 +28,7 @@ jobs:
       - run: python -m pip install playwright==1.51.0
       - run: python -m playwright install --with-deps chromium
       - run: python test_browser.py
+      - run: python test_triage.py
       - uses: actions/upload-artifact@v4
         with:
           name: branchline-verification-evidence
@@ -47,6 +48,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Publish validated dashboard
+      - name: Publish validated portfolio applications
         id: deployment
         uses: actions/deploy-pages@v4
