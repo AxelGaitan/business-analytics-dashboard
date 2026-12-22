@@ -1,6 +1,6 @@
 # Branchline | Retail sales and profitability
 
-An independent portfolio demonstration by Axel Gaitan. All figures are synthetic. Open dist/index.html in a modern browser. No installation, account, server or external API is required.
+An independent portfolio demonstration by Axel Gaitan. All figures are synthetic. The browser-ready dashboard is in [dist/index.html](dist/index.html). Public hosting is pending validation and deployment; a visitor will not need to download or install anything. For local development, open that file in a modern browser. No installation, account, server or external API is required.
 
 Choose a 2025 period, sales region and channel. The comparison uses the same months of 2024. Focus or select a bar group for exact USD amounts. Change the monthly metric to compare gross profit. Reset restores all defaults. Download CSV includes both years and the active filter selection. Print / Save PDF opens the system print dialog. Use landscape mode.
 
@@ -13,3 +13,21 @@ For 2025, sales grew faster than gross profit. Compare Furniture with Lighting i
 ## Verification
 
 Run node verify.cjs with Node.js 20+ from this folder. Tests exercise all 45 filter combinations, both years, row counts, export contents and weighted margin arithmetic. Manual checks: switch the chart metric, use keyboard navigation, inspect exported rows and preview the landscape report. A production rollout would require a validated source schema, data freshness rules and access controls.
+
+## Portfolio evidence and deployment
+
+- [Case study](docs/case-study.md): business problem, implementation, synthetic dataset and reproducible results.
+- [Dashboard preview](portfolio/Branchline_Cover.png) and [illustrative PDF report](portfolio/Branchline_Report.pdf).
+- [GitHub Actions](https://github.com/AxelGaitan/business-analytics-dashboard/actions): model validation, real Chromium tests and publication evidence. Screenshots and a generated PDF are uploaded as workflow artifacts after successful validation.
+
+The intended public site is `https://axelgaitan.github.io/business-analytics-dashboard/`. This address is not yet verified. To publish, select GitHub Actions as the Pages source and manually run the Branchline validation and publication workflow on `main`. The deploy job runs only after successful tests. Only `dist/` is published.
+
+## Browser regression
+
+```sh
+python -m pip install playwright==1.51.0
+python -m playwright install chromium
+python test_browser.py
+```
+
+The regression covers all filter/metric combinations, CSV contents, chart focus, reset, print generation and responsive widths. Test results must be confirmed from actual workflow executions.
