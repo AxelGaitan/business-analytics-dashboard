@@ -32,3 +32,7 @@ HTML, CSS, JavaScript and SVG; no runtime dependencies or backend. The model tes
 
 ## Scope
 This is a portfolio demonstration rather than a production BI platform. External data ingestion, authentication, access controls, source validation and refresh scheduling would require a separate implementation.
+
+## Live demonstration
+
+[Open Branchline](https://axelgaitan.github.io/business-analytics-dashboard/) · [Successful validation and deployment](https://github.com/AxelGaitan/business-analytics-dashboard/actions/runs/50963792293).
