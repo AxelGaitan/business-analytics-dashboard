@@ -1,7 +1,7 @@
 name: Branchline validation and publication
 on:
   push:
-    branches: [main, feature/branchline-public-demo, feature/triage-desk-public-demo]
+    branches: [main, feature/branchline-public-demo, feature/triage-desk-public-demo, feature/relay-public-demo]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -29,6 +29,7 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python test_browser.py
       - run: python test_triage.py
+      - run: python test_relay.py
       - uses: actions/upload-artifact@v4
         with:
           name: branchline-verification-evidence
