@@ -31,3 +31,9 @@ python test_browser.py
 ```
 
 The regression covers all filter/metric combinations, CSV contents, chart focus, reset, print generation and responsive widths. Test results must be confirmed from actual workflow executions.
+
+## Related portfolio application: Triage Desk
+
+[Source code](dist/triage/) · [Case study](docs/triage-desk-case-study.md)
+
+Triage Desk is an independent, browser-only support ticket routing and human review demonstration, using a small synthetic English classifier and editable templates. Its intended URL is `https://axelgaitan.github.io/business-analytics-dashboard/triage/` (publication pending). It shares the existing Pages workflow, which runs both browser regressions before deployment. No real customer data or email sending is involved.
