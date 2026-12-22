@@ -1,6 +1,6 @@
 # Branchline | Retail sales and profitability
 
-An independent portfolio demonstration by Axel Gaitan. All figures are synthetic. The browser-ready dashboard is in [dist/index.html](dist/index.html). Public hosting is pending validation and deployment; a visitor will not need to download or install anything. For local development, open that file in a modern browser. No installation, account, server or external API is required.
+An independent portfolio demonstration by Axel Gaitan. All figures are synthetic. The browser-ready dashboard is in [dist/index.html](dist/index.html). [Open the live dashboard](https://axelgaitan.github.io/business-analytics-dashboard/). GitHub Actions reports a successful deployment; no visitor installation is required. For local development, open that file in a modern browser. No installation, account, server or external API is required.
 
 Choose a 2025 period, sales region and channel. The comparison uses the same months of 2024. Focus or select a bar group for exact USD amounts. Change the monthly metric to compare gross profit. Reset restores all defaults. Download CSV includes both years and the active filter selection. Print / Save PDF opens the system print dialog. Use landscape mode.
 
@@ -20,7 +20,7 @@ Run node verify.cjs with Node.js 20+ from this folder. Tests exercise all 45 fil
 - [Dashboard preview](portfolio/Branchline_Cover.png) and [illustrative PDF report](portfolio/Branchline_Report.pdf).
 - [GitHub Actions](https://github.com/AxelGaitan/business-analytics-dashboard/actions): model validation, real Chromium tests and publication evidence. Screenshots and a generated PDF are uploaded as workflow artifacts after successful validation.
 
-The intended public site is `https://axelgaitan.github.io/business-analytics-dashboard/`. This address is not yet verified. To publish, select GitHub Actions as the Pages source and manually run the Branchline validation and publication workflow on `main`. The deploy job runs only after successful tests. Only `dist/` is published.
+[Live dashboard](https://axelgaitan.github.io/business-analytics-dashboard/) · [Successful deployment and three browser regressions](https://github.com/AxelGaitan/business-analytics-dashboard/actions/runs/50963792293). To publish, select GitHub Actions as the Pages source and manually run the Branchline validation and publication workflow on `main`. The deploy job runs only after successful tests. Only `dist/` is published.
 
 ## Browser regression
 
@@ -36,10 +36,14 @@ The regression covers all filter/metric combinations, CSV contents, chart focus,
 
 [Source code](dist/triage/) · [Case study](docs/triage-desk-case-study.md)
 
-Triage Desk is an independent, browser-only support ticket routing and human review demonstration, using a small synthetic English classifier and editable templates. Its intended URL is `https://axelgaitan.github.io/business-analytics-dashboard/triage/` (publication pending). It shares the existing Pages workflow, which runs both browser regressions before deployment. No real customer data or email sending is involved.
+Triage Desk is an independent, browser-only support ticket routing and human review demonstration, using a small synthetic English classifier and editable templates. [Open Triage Desk](https://axelgaitan.github.io/business-analytics-dashboard/triage/). It shares the existing Pages workflow, which runs all three browser regressions before deployment. No real customer data or email sending is involved.
 
 ## Related portfolio application: Relay
 
 [Source code](dist/relay/) · [Case study](docs/relay-case-study.md)
 
-Relay is a standalone creative review workspace with version-specific approvals, revision notes, a JSON audit trail and illustrative seat pricing. Its intended public URL is `https://axelgaitan.github.io/business-analytics-dashboard/relay/` (publication pending). All three applications are validated before the shared Pages deployment. No real collaboration service, accounts or billing are involved.
+Relay is a standalone creative review workspace with version-specific approvals, revision notes, a JSON audit trail and illustrative seat pricing. [Open Relay](https://axelgaitan.github.io/business-analytics-dashboard/relay/). All three applications are validated before the shared Pages deployment. No real collaboration service, accounts or billing are involved.
+
+## Complete software portfolio
+
+[Explore all five public projects — live demos, source code, case studies and verified release evidence](docs/portfolio.md).
