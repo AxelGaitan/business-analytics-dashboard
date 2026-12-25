@@ -1,6 +1,22 @@
-# Axel Gaitan | Selected software projects
+# Axel Gaitan | Software development & business automation
 
-Web development, Python automation, interactive analytics and workflow tools. Each public project offers a browser-based demonstration, source code, a technical case study and reproducible verification. All five demos are independent portfolio projects using synthetic or fictional data, not paid client outcomes or production services.
+I build practical software for teams that need to make repetitive work easier to manage, turn operational data into clear decisions, or prototype a new digital product. My background in educational technology and programming instruction informs an approach centered on clear requirements, understandable implementation, and reproducible testing.
+
+## What I can help with
+
+| Business need | Relevant work sample |
+| --- | --- |
+| Consolidate spreadsheets and preserve manual work during refreshes | [Workbook Studio](#workbook-studio) |
+| Understand sales and profitability across business segments | [Branchline](#branchline) |
+| Prototype a responsive online storefront and validate its purchase flow | [TopSport](#topsport) |
+| Route support requests while retaining human review | [Triage Desk](#triage-desk) |
+| Clarify approval workflows and subscription logic | [Relay](#relay) |
+
+## How to evaluate the work
+
+Open any live demo without creating an account, follow the suggested test scenario, then inspect the source, case study and recorded CI validation. For a potential engagement, I focus on defining inputs, expected outputs, acceptance criteria, edge cases and documentation before delivery.
+
+All five demos are independent portfolio projects using synthetic or fictional data, not paid client outcomes or production services.
 
 ## Workbook Studio
 
